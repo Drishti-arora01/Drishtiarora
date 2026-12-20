@@ -510,11 +510,11 @@ html.has-custom-cursor * {
 }
 
 .hero-ticket-float {
-  width: clamp(132px, 13vw, 186px);
-  margin: -14px auto 0 -18px;
+  width: clamp(128px, 12.6vw, 178px);
+  margin: 10px auto 0 -16px;
   position: relative;
   z-index: 14;
-  transform: rotate(-7deg);
+  transform: rotate(-6deg);
 }
 
 .ticket-img {

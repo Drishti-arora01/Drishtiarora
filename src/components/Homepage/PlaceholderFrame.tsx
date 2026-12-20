@@ -40,7 +40,9 @@ export function PlaceholderFrame({
         <img
           src={slot.src}
           alt={slot.alt}
-          loading={priority ? 'eager' : 'lazy'}
+          loading="eager"
+          decoding="async"
+          fetchPriority={priority ? 'high' : 'auto'}
           className="placeholder-real-img"
         />
         {slot.note && <figcaption className="placeholder-note">{slot.note}</figcaption>}
