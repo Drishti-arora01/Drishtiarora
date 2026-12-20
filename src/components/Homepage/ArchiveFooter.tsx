@@ -37,6 +37,7 @@ export function ArchiveFooter() {
                 soundEngine.unlock();
                 soundEngine.play('pop');
               }}
+              data-cursor="PRESS"
               loading="lazy"
             />
           </div>
@@ -91,7 +92,6 @@ export function ArchiveFooter() {
               soundEngine.unlock();
               soundEngine.play('soft');
             }}
-            data-cursor="EMAIL"
           >
             {SITE_META.email}
           </a>
@@ -101,7 +101,6 @@ export function ArchiveFooter() {
             type="button"
             className="footer-item footer-top-btn"
             onClick={scrollToTop}
-            data-cursor="TOP ↑"
           >
             back to top ↑
           </button>

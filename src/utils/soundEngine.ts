@@ -64,6 +64,7 @@ class SoundEngine {
   private buffers = new Map<SoundEffectName, AudioBuffer>();
   private loadingPromise: Promise<void> | null = null;
   private activeSources = new Set<AudioBufferSourceNode>();
+  private activeTypeSources = new Set<AudioBufferSourceNode>();
   private lastPlayed = new Map<SoundEffectName, number>();
   private lastTypeKeyAt = 0;
   private typeCycle = 0;
@@ -180,6 +181,21 @@ class SoundEngine {
       }
     });
     this.activeSources.clear();
+    this.activeTypeSources.clear();
+    this.lastTypeKeyAt = 0;
+  }
+
+  stopTypewriter(): void {
+    this.activeTypeSources.forEach((src) => {
+      try {
+        src.stop();
+      } catch {
+        // Already stopped
+      }
+      this.activeSources.delete(src);
+    });
+    this.activeTypeSources.clear();
+    this.lastTypeKeyAt = 0;
   }
 
   play(name: SoundEffectName, bypassUnlockCheck = false): void {
@@ -205,6 +221,9 @@ class SoundEngine {
     const source = ctx.createBufferSource();
     source.buffer = buffer;
 
+    const isTypeSound =
+      name === 'type1' || name === 'type2' || name === 'type3' || name === 'typeReturn';
+
     // Subtle organic pitch jitter on typewriter strikes so it feels alive
     if (name === 'type1' || name === 'type2' || name === 'type3') {
       source.playbackRate.value = 0.94 + Math.random() * 0.14;
@@ -219,8 +238,14 @@ class SoundEngine {
     gain.connect(ctx.destination);
 
     this.activeSources.add(source);
+    if (isTypeSound) {
+      this.activeTypeSources.add(source);
+    }
     source.onended = () => {
       this.activeSources.delete(source);
+      if (isTypeSound) {
+        this.activeTypeSources.delete(source);
+      }
       source.disconnect();
       gain.disconnect();
     };
@@ -229,6 +254,9 @@ class SoundEngine {
       source.start(0);
     } catch {
       this.activeSources.delete(source);
+      if (isTypeSound) {
+        this.activeTypeSources.delete(source);
+      }
     }
   }
 

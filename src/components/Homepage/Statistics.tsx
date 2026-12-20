@@ -32,7 +32,6 @@ function StatPiece({ stat }: { stat: ProofStat }) {
         soundEngine.unlock();
         soundEngine.play('soft');
       }}
-      data-cursor="RECEIPT"
     >
       <div className="stat-figure-row">
         <span className="stat-figure">{stat.figure}</span>
@@ -85,7 +84,7 @@ export function Statistics() {
               soundEngine.play('mechanical');
             }}
             aria-label="Translucent acid-lime floppy disk cutout"
-            data-cursor="SAVE"
+            data-cursor="PRESS"
           >
             <img
               src={VISUAL_ASSETS.floppyLime}
@@ -117,7 +116,7 @@ export function Statistics() {
               soundEngine.play('shutter');
             }}
             aria-label="Vintage 35mm film camera cutout"
-            data-cursor="CLICK"
+            data-cursor="PRESS"
           >
             <img
               src={VISUAL_ASSETS.camera}
@@ -179,6 +178,7 @@ export function Statistics() {
                 soundEngine.unlock();
                 soundEngine.play('flick');
               }}
+              data-cursor="PRESS"
               loading="lazy"
             />
           </div>

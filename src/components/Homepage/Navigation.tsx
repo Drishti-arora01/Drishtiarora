@@ -34,7 +34,6 @@ export function Navigation() {
               href={item.href}
               className={`nav-link ${idx === 0 ? 'nav-brand' : ''}`}
               onClick={(e) => handleNavClick(e, item.href)}
-              data-cursor={item.cursor}
             >
               {item.label === 'drishti*' ? (
                 <>
@@ -53,7 +52,6 @@ export function Navigation() {
             href={NAV_ITEMS[3].href}
             className="nav-link nav-more"
             onClick={(e) => handleNavClick(e, NAV_ITEMS[3].href)}
-            data-cursor={NAV_ITEMS[3].cursor}
           >
             {NAV_ITEMS[3].label}
           </a>

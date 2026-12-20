@@ -24,7 +24,6 @@ export function SoundControl() {
         onClick={handleToggle}
         aria-pressed={audioState.enabled}
         aria-label={audioState.enabled ? 'Turn sound effects off' : 'Turn sound effects on'}
-        data-cursor={audioState.enabled ? 'MUTE' : 'UNMUTE'}
       >
         <span className="sound-dot" aria-hidden="true" />
         <span className="sound-label">

@@ -84,7 +84,7 @@ export function Hero() {
               transition={{ type: 'spring', stiffness: 400, damping: 20 }}
               onClick={() => bounceSound('shutter')}
               aria-label="Interactive cobalt folding chair with zines and disposable camera"
-              data-cursor="SNAP"
+              data-cursor="PRESS"
             >
               <img
                 src={VISUAL_ASSETS.headlineChair}
@@ -165,7 +165,7 @@ export function Hero() {
             whileTap={{ scale: 0.94 }}
             onClick={() => bounceSound('flick')}
             aria-label="Archive 01 vintage yellow ticket stub"
-            data-cursor="ADMIT ONE"
+            data-cursor="PRESS"
           >
             <img
               src={VISUAL_ASSETS.ticketArchive}
@@ -193,7 +193,7 @@ export function Hero() {
           transition={{ type: 'spring', stiffness: 360, damping: 20 }}
           onClick={() => bounceSound('pop')}
           aria-label="Cold brew bottle with cobalt blue marker smiley"
-          data-cursor="FUEL"
+          data-cursor="PRESS"
         >
           <img
             src={VISUAL_ASSETS.coldBrew}
@@ -216,7 +216,6 @@ export function Hero() {
           soundEngine.play('soft');
           document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' });
         }}
-        data-cursor="SCROLL"
       >
         <span className="scroll-cue-text">keep scrolling</span>
         <svg width="26" height="28" viewBox="0 0 26 28" fill="none" aria-hidden="true">

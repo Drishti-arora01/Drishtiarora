@@ -35,7 +35,6 @@ export function PlaceholderFrame({
         whileHover={{ scale: 1.025, rotate: rotate + (rotate >= 0 ? 1.2 : -1.2) }}
         transition={{ type: 'spring', stiffness: 360, damping: 24 }}
         onClick={handleClick}
-        data-cursor="PEEK"
       >
         {showTape && <span className={`tape-strip tape-${tapeSide}`} aria-hidden="true" />}
         <img
@@ -64,7 +63,6 @@ export function PlaceholderFrame({
       tabIndex={0}
       role="img"
       aria-label={`${slot.label} — ${slot.alt}`}
-      data-cursor="DROP PHOTO"
     >
       {showTape && <span className={`tape-strip tape-${tapeSide}`} aria-hidden="true" />}
 

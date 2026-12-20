@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
+const ALLOWED_CURSOR_LABELS = new Set(['DRAG ME', 'PRESS']);
+
 export function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -39,10 +41,9 @@ export function CustomCursor() {
 
       const target = e.target as HTMLElement | null;
       const tagged = target?.closest('[data-cursor]') as HTMLElement | null;
-      if (tagged) {
-        setLabel(tagged.getAttribute('data-cursor'));
-      } else if (target?.closest('a, button')) {
-        setLabel('CLICK');
+      const candidate = tagged?.getAttribute('data-cursor') ?? null;
+      if (candidate && ALLOWED_CURSOR_LABELS.has(candidate)) {
+        setLabel(candidate);
       } else {
         setLabel(null);
       }

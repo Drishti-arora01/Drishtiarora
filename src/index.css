@@ -391,10 +391,10 @@ html.has-custom-cursor * {
   color: var(--vermilion);
   font-family: var(--font-heavy);
   font-size: 0.96em;
-  line-height: 0.7;
-  vertical-align: 0.14em;
-  transform: rotate(8deg);
-  margin: 0 -0.01em;
+  line-height: 1;
+  vertical-align: baseline;
+  transform: translateY(0.12em) rotate(8deg);
+  margin: 0 0.02em;
 }
 
 .headline-line.line-bottom {

@@ -44,7 +44,7 @@ export function StickerLayer({ stickers }: StickerLayerProps) {
             soundEngine.play(sticker.sound);
           }}
           aria-label={`${sticker.alt} — interactive sticker`}
-          data-cursor={sticker.draggable ? 'DRAG ME' : 'POP'}
+          data-cursor={sticker.draggable ? 'DRAG ME' : 'PRESS'}
         >
           <img
             src={sticker.src}
