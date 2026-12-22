@@ -45,7 +45,15 @@ export function PlaceholderFrame({
           fetchPriority={priority ? 'high' : 'auto'}
           className="placeholder-real-img"
         />
-        {slot.note && <figcaption className="placeholder-note">{slot.note}</figcaption>}
+        {slot.note && (
+          <figcaption
+            className={`placeholder-note ${
+              slot.noteStyle === 'editorial' ? 'is-editorial-note' : ''
+            }`}
+          >
+            {slot.note}
+          </figcaption>
+        )}
       </motion.figure>
     );
   }
@@ -64,7 +72,7 @@ export function PlaceholderFrame({
       onClick={handleClick}
       tabIndex={0}
       role="img"
-      aria-label={`${slot.label} — ${slot.alt}`}
+      aria-label={`${slot.label}: ${slot.alt}`}
     >
       {showTape && <span className={`tape-strip tape-${tapeSide}`} aria-hidden="true" />}
 

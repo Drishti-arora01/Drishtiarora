@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { soundEngine } from './utils/soundEngine';
 import { CustomCursor } from './components/Homepage/CustomCursor';
@@ -6,9 +6,13 @@ import { Navigation } from './components/Homepage/Navigation';
 import { Hero } from './components/Homepage/Hero';
 import { Introduction } from './components/Homepage/Introduction';
 import { Statistics } from './components/Homepage/Statistics';
+import { FunFacts } from './components/Homepage/FunFacts';
 import { ArchiveFooter } from './components/Homepage/ArchiveFooter';
+import { TermsModal } from './components/Homepage/TermsModal';
 
 export function App() {
+  const [termsOpen, setTermsOpen] = useState(false);
+
   useEffect(() => {
     // Unlock audio engine cleanly on the very first genuine user interaction
     const unlockOnce = () => {
@@ -26,17 +30,21 @@ export function App() {
     };
   }, []);
 
+  const openTerms = () => setTermsOpen(true);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="page-shell">
         <CustomCursor />
-        <Navigation />
+        <Navigation onOpenTerms={openTerms} />
         <main id="main-content" className="page-main">
-          <Hero />
+          <Hero onOpenTerms={openTerms} />
           <Introduction />
           <Statistics />
-          <ArchiveFooter />
+          <FunFacts />
+          <ArchiveFooter onOpenTerms={openTerms} />
         </main>
+        <TermsModal open={termsOpen} onClose={() => setTermsOpen(false)} />
       </div>
     </MotionConfig>
   );

@@ -62,14 +62,14 @@ export function Statistics() {
         </h2>
         <p className="stats-honesty-note">
           quick honesty note: personal results are tagged{' '}
-          <span className="inline-tag tag-personal">my direct work</span> — total
+          <span className="inline-tag tag-personal">my direct work</span>, while total
           room/event scale is tagged{' '}
           <span className="inline-tag tag-event">overall event reach</span>. no inflated
           math here.
         </p>
       </div>
 
-      {/* Band 1: Sponsorships & Growth + lime floppy disk cutout */}
+      {/* Band 1: Sponsorships & Hackathons + lime floppy disk cutout */}
       <div className="stats-band band-sponsorships">
         <div className="band-label-col">
           <span className="band-eyebrow">{STAT_GROUPS.sponsorships.eyebrow}</span>
@@ -101,7 +101,7 @@ export function Statistics() {
         </div>
       </div>
 
-      {/* Band 2: Communities & Education + camera cutout + Event photo placeholder */}
+      {/* Band 2: Communities & Education + camera cutout */}
       <div className="stats-band band-communities">
         <div className="band-label-col">
           <span className="band-eyebrow">{STAT_GROUPS.communities.eyebrow}</span>
@@ -127,7 +127,21 @@ export function Statistics() {
         </div>
 
         <div className="band-scatter scatter-communities">
-          {STAT_GROUPS.communities.items.slice(0, 4).map((stat) => (
+          {STAT_GROUPS.communities.items.map((stat) => (
+            <StatPiece key={stat.id} stat={stat} />
+          ))}
+        </div>
+      </div>
+
+      {/* Band 3: Events & Operations (India Innovates + Edge City) */}
+      <div className="stats-band band-events">
+        <div className="band-label-col">
+          <span className="band-eyebrow">{STAT_GROUPS.events.eyebrow}</span>
+          <span className="band-hand-note">{STAT_GROUPS.events.annotation}</span>
+        </div>
+
+        <div className="band-scatter scatter-events">
+          {STAT_GROUPS.events.items.map((stat) => (
             <StatPiece key={stat.id} stat={stat} />
           ))}
           <div className="stats-embedded-photo">
@@ -138,36 +152,28 @@ export function Statistics() {
               tapeSide="top"
             />
           </div>
-          {STAT_GROUPS.communities.items.slice(4).map((stat) => (
+        </div>
+      </div>
+
+      {/* Band 4: Maximally & MFHOP (positioned lower in Experience) */}
+      <div className="stats-band band-maximally">
+        <div className="band-label-col">
+          <span className="band-eyebrow">{STAT_GROUPS.maximally.eyebrow}</span>
+          <span className="band-hand-note">{STAT_GROUPS.maximally.annotation}</span>
+        </div>
+
+        <div className="band-scatter scatter-maximally">
+          {STAT_GROUPS.maximally.items.map((stat) => (
             <StatPiece key={stat.id} stat={stat} />
           ))}
         </div>
       </div>
 
-      {/* Band 3: Events & Recognition asymmetric poster row */}
-      <div className="stats-dual-row">
-        <div className="stats-sub-band">
-          <div className="sub-band-head">
-            <span className="band-eyebrow">{STAT_GROUPS.events.eyebrow}</span>
-            <span className="band-hand-note">{STAT_GROUPS.events.annotation}</span>
-          </div>
-          <div className="scatter-events">
-            {STAT_GROUPS.events.items.map((stat) => (
-              <StatPiece key={stat.id} stat={stat} />
-            ))}
-          </div>
-        </div>
-
-        <div className="stats-sub-band recognition-band">
-          <div className="sub-band-head">
-            <span className="band-eyebrow">{STAT_GROUPS.recognition.eyebrow}</span>
-            <span className="band-hand-note">{STAT_GROUPS.recognition.annotation}</span>
-          </div>
-          <div className="scatter-recognition">
-            {STAT_GROUPS.recognition.items.map((stat) => (
-              <StatPiece key={stat.id} stat={stat} />
-            ))}
-          </div>
+      {/* Band 5: Achievements & Selected Rooms (includes Taekwondo photo) */}
+      <div className="stats-band band-recognition">
+        <div className="band-label-col">
+          <span className="band-eyebrow">{STAT_GROUPS.recognition.eyebrow}</span>
+          <span className="band-hand-note">{STAT_GROUPS.recognition.annotation}</span>
           <div className="recognition-stamp-wrap">
             <motion.img
               src={VISUAL_ASSETS.stampDelhi}
@@ -180,6 +186,20 @@ export function Statistics() {
               }}
               data-cursor="PRESS"
               loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div className="band-scatter scatter-recognition">
+          {STAT_GROUPS.recognition.items.map((stat) => (
+            <StatPiece key={stat.id} stat={stat} />
+          ))}
+          <div className="stats-embedded-photo">
+            <PlaceholderFrame
+              slot={PLACEHOLDER_SLOTS.taekwondoPhoto}
+              rotate={-1.8}
+              showTape
+              tapeSide="left"
             />
           </div>
         </div>

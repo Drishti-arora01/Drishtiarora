@@ -1,11 +1,15 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { HERO_STICKERS, PLACEHOLDER_SLOTS, VISUAL_ASSETS } from '../../data/homepage';
+import { HERO_CTA, HERO_STICKERS, PLACEHOLDER_SLOTS, VISUAL_ASSETS } from '../../data/homepage';
 import { soundEngine } from '../../utils/soundEngine';
 import { PlaceholderFrame } from './PlaceholderFrame';
 import { StickerLayer } from './StickerLayer';
 
-export function Hero() {
+interface HeroProps {
+  onOpenTerms: () => void;
+}
+
+export function Hero({ onOpenTerms }: HeroProps) {
   const stageRef = useRef<HTMLElement>(null);
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -39,6 +43,12 @@ export function Hero() {
     soundEngine.play(sound);
   };
 
+  const handleCtaClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    bounceSound('mechanical');
+    document.querySelector(HERO_CTA.targetHref)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section
       id="top"
@@ -51,7 +61,7 @@ export function Hero() {
       {/* Interactive draggable stickers layered across desktop canvas */}
       <StickerLayer stickers={HERO_STICKERS} />
 
-      {/* Top-Left: Prominent Personal Portrait Placeholder */}
+      {/* Top-Left: Prominent Personal Portrait */}
       <motion.div
         className="hero-slot-portrait"
         initial={{ opacity: 0, y: 20, rotate: -2.5 }}
@@ -100,7 +110,21 @@ export function Hero() {
           </span>
 
           <span className="headline-line line-random">
-            random sh<span className="headline-asterisk">*</span>t
+            random sh
+            <button
+              id="hero-asterisk-btn"
+              type="button"
+              className="asterisk-trigger headline-asterisk"
+              onClick={() => {
+                bounceSound('pop');
+                onOpenTerms();
+              }}
+              aria-label="Open Terms and Conditions of Knowing Drishti"
+              data-cursor="PRESS"
+            >
+              *
+            </button>
+            t
           </span>
 
           <span className="headline-line line-bottom">i do.</span>
@@ -109,8 +133,23 @@ export function Hero() {
         <p className="hero-micro-caption">
           <span className="micro-dot" aria-hidden="true" />
           an ongoing personal archive by <strong>Drishti Arora</strong>
-          <span className="micro-hand"> — click literally anything</span>
+          <span className="micro-hand"> (click literally anything)</span>
         </p>
+
+        <div className="hero-cta-wrap">
+          <motion.a
+            id="hero-hiring-cta"
+            href={HERO_CTA.targetHref}
+            className="hero-hiring-btn"
+            whileHover={{ y: -2, scale: 1.015 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={handleCtaClick}
+            data-cursor="PRESS"
+          >
+            {HERO_CTA.buttonText}
+          </motion.a>
+          <span className="hero-cta-support">{HERO_CTA.supportingText}</span>
+        </div>
       </div>
 
       {/* Bottom-Left: Translucent Orange Smiley Keycap Cutout */}

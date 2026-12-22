@@ -2,7 +2,11 @@ import { NAV_ITEMS } from '../../data/homepage';
 import { soundEngine } from '../../utils/soundEngine';
 import { SoundControl } from './SoundControl';
 
-export function Navigation() {
+interface NavigationProps {
+  onOpenTerms: () => void;
+}
+
+export function Navigation({ onOpenTerms }: NavigationProps) {
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string
@@ -27,21 +31,40 @@ export function Navigation() {
     <header className="site-nav" role="banner">
       <nav className="site-nav-inner" aria-label="Primary navigation">
         <div className="nav-left-cluster">
-          {NAV_ITEMS.slice(0, 3).map((item, idx) => (
+          <span className="nav-brand-group">
+            <a
+              id={NAV_ITEMS[0].id}
+              href={NAV_ITEMS[0].href}
+              className="nav-link nav-brand"
+              onClick={(e) => handleNavClick(e, NAV_ITEMS[0].href)}
+            >
+              drishti
+            </a>
+            <button
+              id="nav-asterisk-btn"
+              type="button"
+              className="asterisk-trigger nav-asterisk"
+              onClick={() => {
+                soundEngine.unlock();
+                soundEngine.play('pop');
+                onOpenTerms();
+              }}
+              aria-label="Open Terms and Conditions of Knowing Drishti"
+              data-cursor="PRESS"
+            >
+              *
+            </button>
+          </span>
+
+          {NAV_ITEMS.slice(1, 3).map((item) => (
             <a
               key={item.id}
               id={item.id}
               href={item.href}
-              className={`nav-link ${idx === 0 ? 'nav-brand' : ''}`}
+              className="nav-link"
               onClick={(e) => handleNavClick(e, item.href)}
             >
-              {item.label === 'drishti*' ? (
-                <>
-                  drishti<span className="nav-asterisk">*</span>
-                </>
-              ) : (
-                item.label
-              )}
+              {item.label}
             </a>
           ))}
         </div>

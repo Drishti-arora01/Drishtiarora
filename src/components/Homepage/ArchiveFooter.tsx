@@ -1,9 +1,14 @@
 import { motion } from 'framer-motion';
 import { PLACEHOLDER_SLOTS, SITE_META, VISUAL_ASSETS } from '../../data/homepage';
 import { soundEngine } from '../../utils/soundEngine';
+import { ContactSection } from './ContactSection';
 import { PlaceholderFrame } from './PlaceholderFrame';
 
-export function ArchiveFooter() {
+interface ArchiveFooterProps {
+  onOpenTerms: () => void;
+}
+
+export function ArchiveFooter({ onOpenTerms }: ArchiveFooterProps) {
   const scrollToTop = () => {
     soundEngine.unlock();
     soundEngine.play('mechanical');
@@ -12,7 +17,7 @@ export function ArchiveFooter() {
 
   return (
     <>
-      {/* Open Archive Scrapbook Slots (more section) */}
+      {/* Open Archive Scrapbook Gallery (more section) */}
       <section
         id="archive"
         className="archive-strip-section"
@@ -20,13 +25,13 @@ export function ArchiveFooter() {
       >
         <div className="archive-strip-head">
           <div className="section-eyebrow">
-            <span className="eyebrow-index">02 /</span>
-            <span className="eyebrow-text">open scrapbook slots</span>
+            <span className="eyebrow-index">03 /</span>
+            <span className="eyebrow-text">from the camera roll</span>
           </div>
           <div className="archive-heading-row">
             <h2 id="archive-heading" className="archive-heading">
               more pages coming{' '}
-              <span className="archive-heading-serif">whenever i pick the photos.</span>
+              <span className="archive-heading-serif">as the archive grows.</span>
             </h2>
             <motion.img
               src={VISUAL_ASSETS.flowerVermilion}
@@ -42,7 +47,7 @@ export function ArchiveFooter() {
             />
           </div>
           <p className="archive-strip-sub">
-            homepage only for now — the rest of the archive drops stage by stage. every frame
+            homepage only for now. the rest of the archive drops stage by stage, and every frame
             below swaps in from one file: <code>src/data/homepage.ts</code>.
           </p>
         </div>
@@ -74,16 +79,66 @@ export function ArchiveFooter() {
           </div>
         </div>
 
+        {/* Cohesive 3-photo collection (UNICEF YuWaah grouped with 2 companion snapshots) */}
+        <div className="archive-trio-block" aria-label="Three-photo life and event strip">
+          <div className="archive-trio-head">
+            <span className="band-eyebrow">03b / rooms, calls & set builds</span>
+            <span className="band-hand-note">a three-part snapshot collection</span>
+          </div>
+          <div className="archive-trio-grid">
+            <div className="trio-slot-1">
+              <PlaceholderFrame
+                slot={PLACEHOLDER_SLOTS.unicefGroup1}
+                rotate={-1.8}
+                showTape
+                tapeSide="top"
+              />
+            </div>
+            <div className="trio-slot-2">
+              <PlaceholderFrame
+                slot={PLACEHOLDER_SLOTS.unicefGroup2}
+                rotate={1.5}
+                showTape
+                tapeSide="left"
+              />
+            </div>
+            <div className="trio-slot-3">
+              <PlaceholderFrame
+                slot={PLACEHOLDER_SLOTS.unicefGroup3}
+                rotate={-1.1}
+                showTape
+                tapeSide="right"
+              />
+            </div>
+          </div>
+        </div>
+
         <p className="archive-closing-line">
           <span className="closing-serif">{SITE_META.philosophy}</span>
         </p>
       </section>
 
-      {/* Ultra-minimal editorial edge-to-edge footer (echoing the reference poster) */}
+      <ContactSection />
+
+      {/* Ultra-minimal editorial edge-to-edge footer */}
       <footer className="site-footer" role="contentinfo">
         <div className="footer-inner">
           <span className="footer-item footer-brand">
-            © {SITE_META.year} drishti arora<span className="footer-asterisk">*</span>
+            © {SITE_META.year} drishti arora
+            <button
+              id="footer-asterisk-btn"
+              type="button"
+              className="asterisk-trigger footer-asterisk"
+              onClick={() => {
+                soundEngine.unlock();
+                soundEngine.play('pop');
+                onOpenTerms();
+              }}
+              aria-label="Open Terms and Conditions of Knowing Drishti"
+              data-cursor="PRESS"
+            >
+              *
+            </button>
           </span>
           <a
             href={`mailto:${SITE_META.email}`}

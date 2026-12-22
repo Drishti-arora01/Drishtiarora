@@ -167,7 +167,7 @@ export function Introduction() {
               whileHover={{ scale: 1.05, rotate: -2 }}
               whileTap={{ scale: 0.96 }}
               onClick={handleReplay}
-              aria-label="Vintage orange typewriter — click to replay introduction typing"
+              aria-label="Vintage orange typewriter, click to replay introduction typing"
               data-cursor="PRESS"
             >
               <img
